@@ -1,0 +1,45 @@
+[package]
+name = "tiltrs-app"
+description = "Crop and fine-rotate images"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "tiltrs"
+path = "src/main.rs"
+
+[dependencies]
+tiltrs-core.workspace = true
+eframe.workspace = true
+rfd.workspace = true
+log.workspace = true
+env_logger.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true
+
+[package.metadata.packager]
+product-name = "tiltrs"
+identifier = "com.engabe.tiltrs"
+category = "Photography"
+description = "Crop and fine-rotate images"
+copyright = "Copyright (c) 2026 Abe Flansburg"
+formats = ["app", "dmg"]
+before-packaging-command = "cargo build --release -p tiltrs-app"
+out-dir = "../../target/packager"
+icons = ["assets/generated/tiltrs.icns"]
+binaries = [{ path = "tiltrs", main = true }]
+
+[package.metadata.packager.macos]
+minimum-system-version = "11.0"
+signing-identity = "-" # ad-hoc: a valid bundle signature without a Developer ID
+
+[package.metadata.packager.dmg]
+window-size = { width = 540, height = 380 }
+app-position = { x = 140, y = 190 }
+application-folder-position = { x = 400, y = 190 }

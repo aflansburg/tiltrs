@@ -1,0 +1,20 @@
+[package]
+name = "tiltrs-core"
+description = "Scan, load, crop, rotate and save images for tiltrs"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+image.workspace = true
+thiserror.workspace = true
+natord.workspace = true
+tempfile.workspace = true
+num-traits.workspace = true
+
+[dev-dependencies]
+kamadak-exif = "0.6"
+
+[lints]
+workspace = true
